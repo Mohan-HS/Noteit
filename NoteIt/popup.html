@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>NoteIt</title>
+  <style>
+    html, body {
+      min-width: 200px; min-height: 400px; margin:0; padding:0;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #f3f4f6 0%, #ede9fe 90%);
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+    .header {
+      display: flex; align-items: center; font-size: 1.18em; margin: 24px 0 10px 22px; font-weight: 670;
+      letter-spacing: .7px; color: #6d28d9;
+      user-select: none; text-shadow: 0 2px 18px #cabffd10;
+    }
+    .header-icon { font-size: 1.18em; margin-right: 7px; filter:drop-shadow(0 2px 10px #a78bfa20);}
+    #addForm {
+      display: flex; gap:9px; align-items:center; margin:12px 18px 8px 18px;
+    }
+    #addForm input {
+      padding: 8px 11px;
+      border-radius: 7px;
+      border: 1.1px solid #e0e7ff;
+      background: #fafaff;
+      font-size: 1em;
+      transition: border-color .13s, box-shadow .13s;
+      flex:1;
+      outline: none;
+    }
+    #addForm input:focus {
+      border-color: #a5b4fc;
+      box-shadow: 0 1px 7px #a5b4fc11;
+    }
+    #addForm button {
+      padding:8px 16px; border-radius:7px; border:none;
+      background: linear-gradient(90deg, #6366f1, #c026d3 90%);
+      color: #fff; font-weight: 700; font-size:1em; cursor: pointer;
+      box-shadow: 0 1px 5px #a5b4fc22;
+      transition: background .13s, box-shadow .09s, transform .09s;
+      outline:none;
+    }
+    #addForm button:hover {
+      background: linear-gradient(90deg,#c026d3,#6366f1 90%);
+      box-shadow: 0 3px 12px #a5b4fc22;
+      transform: scale(1.05);
+    }
+    #board {
+      display: flex; flex-direction:column; gap:11px;
+      padding: 13px 12px 8px 12px;
+      max-height: 345px; min-height:40px; overflow-y: auto;
+    }
+    .card {
+      background: #b4d3fc;
+      border: 1.2px solid #ede9fe;
+      border-radius: 17px;
+      box-shadow: 0 2px 9px #c7d2fe22;
+      min-height: 36px; height: 36px;
+      display:flex; align-items:center; 
+      position: relative;
+      cursor: pointer;
+      transition: box-shadow .10s, transform .09s, border-color .09s, background .12s;
+      padding: 0 5px 0 19px;
+      /* Wide pill, low height */
+    }
+    .card:hover { 
+      background: #ecfbfd;
+      box-shadow: 0 4px 20px #8b5cf616;
+      border-color: #a5b4fc;
+      transform: scale(1.01);
+    }
+    .title {
+      font-weight:650; font-size: 1em; color: #e720d6;
+      flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      user-select: text;
+      letter-spacing: 0.01em;
+      padding-right: 9px;
+    }
+    .delete-btn {
+      background:none; border:none;
+      color:#f43f5e; font-size:1.25em; cursor:pointer;
+      transition:transform .13s, color .12s;
+      margin-left:8px; margin-right:6px;
+      opacity: 0.79; border-radius: 50%; width: 32px; height:32px; display:flex; align-items:center; justify-content:center;
+      z-index:2;
+    }
+    .delete-btn:hover { color:#be123c; transform:scale(1.18); opacity:1; background:#99dfe8;}
+    #emptyMsg {
+      text-align:center; color:#591dda; margin:24px 0 0; font-size: 1.01em; letter-spacing:.01em;
+      font-weight: 450;
+    }
+    #board::-webkit-scrollbar { width: 9px;}
+    #board::-webkit-scrollbar-thumb { background: #ece7fe; border-radius: 8px;}
+    #board::-webkit-scrollbar-thumb:hover { background: #c7d2fe;}
+  </style>
+</head>
+<body>
+  <div class="header"><span class="header-icon"></span>NoteIt</div>
+  <form id="addForm">
+    <input type="text" id="title" maxlength="60" placeholder="Title (eg. Article name)" required>
+    <input type="url" id="url" placeholder="Paste link here" required>
+    <button type="submit">Add</button>
+  </form>
+  <div id="board"></div>
+  <div id="emptyMsg" style="display:none;">Add your favorite links above.</div>
+  <script src="popup.js"></script>
+</body>
+</html>

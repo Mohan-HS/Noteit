@@ -1,0 +1,11 @@
+{
+    "manifest_version": 3,
+    "name": "NoteIt",
+    "version": "1.0",
+    "description": "Save and organize web links with titles—your lightweight browser board.",
+    "permissions": ["storage"],
+    "action": {
+      "default_popup": "popup.html"
+    }
+  }
+  
